@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JBSA Organizacija</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: Arial;
+  background: #0f0f0f;
+  color: white;
+}
+
+header {
+  background: black;
+  padding: 20px;
+  text-align: center;
+  font-size: 30px;
+  letter-spacing: 3px;
+}
+
+nav {
+  display: flex;
+  justify-content: center;
+  background: #111;
+  flex-wrap: wrap;
+}
+
+nav button {
+  background: none;
+  border: none;
+  color: white;
+  padding: 15px;
+  cursor: pointer;
+}
+
+nav button:hover {
+  background: red;
+}
+
+.section {
+  display: none;
+  padding: 20px;
+  animation: fade 0.5s;
+}
+
+.active {
+  display: block;
+}
+
+@keyframes fade {
+  from {opacity: 0}
+  to {opacity: 1}
+}
+
+.card {
+  background: #1a1a1a;
+  padding: 15px;
+  margin: 10px 0;
+  border-radius: 10px;
+}
+
+img {
+  border-radius: 10px;
+}
+</style>
+</head>
+
+<body>
+
+<header>JBSA ORGANIZACIJA</header>
+
+<nav>
+  <button onclick="show('home')">Početna</button>
+  <button onclick="show('clanovi')">Članovi</button>
+  <button onclick="show('radio')">Radio</button>
+  <button onclick="show('dok')">Dokumenta</button>
+  <button onclick="show('lokacije')">Lokacije</button>
+  <button onclick="show('evidencija')">Evidencija</button>
+  <button onclick="show('sef')">Šef</button>
+  <button onclick="show('mimovi')">Mimovi</button>
+  <button onclick="show('obav')">Obavještenja</button>
+  <button onclick="show('chat')">Chat</button>
+</nav>
+
+<div id="home" class="section active">
+  <h2>Dobrodošli u JBSA</h2>
+  <p>Kriminalna i državna organizacija.</p>
+  <div class="card">Kontakt: jbsa@roleplay.com</div>
+</div>
+
+<div id="clanovi" class="section">
+  <h2>Članovi</h2>
+  <div class="card">AZUR</div>
+  <div class="card">BENJO</div>
+  <div class="card">JAPANAC</div>
+  <div class="card">SANTIC</div>
+  <div class="card">KAMATAR</div>
+</div>
+
+<div id="radio" class="section">
+  <h2>Radio</h2>
+  <p>Interna komunikacija organizacije</p>
+</div>
+
+<div id="dok" class="section">
+  <h2>Dokumenta</h2>
+  <p>Tajni dokumenti organizacije</p>
+</div>
+
+<div id="lokacije" class="section">
+  <h2>Lokacije</h2>
+  <p>Skrivene baze i mjesta</p>
+</div>
+
+<div id="evidencija" class="section">
+  <h2>Evidencija</h2>
+  <p>Zapis aktivnosti članova</p>
+</div>
+
+<div id="sef" class="section">
+  <h2>Šef</h2>
+  <p>Glavni vođa organizacije</p>
+</div>
+
+<div id="mimovi" class="section">
+  <h2>Mimovi</h2>
+  <img src="https://i.imgur.com/3ZQ3Z3Z.png" width="200">
+</div>
+
+<div id="obav" class="section">
+  <h2>Obavještenja</h2>
+  <div class="card">Nema novih obavještenja</div>
+</div>
+
+<div id="chat" class="section">
+  <h2>Chat (Discord)</h2>
+  <div id="messages"></div>
+</div>
+
+<script>
+function show(id) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+}
+
+// DISCORD CHAT LOAD
+async function loadMessages() {
+  try {
+    const res = await fetch('http://localhost:3000/messages');
+    const data = await res.json();
+
+    document.getElementById('messages').innerHTML =
+      data.map(m => `<p>[${m.channel}] <b>${m.user}</b>: ${m.text}</p>`).join('');
+  } catch {
+    document.getElementById('messages').innerHTML = "Bot nije pokrenut.";
+  }
+}
+
+setInterval(loadMessages, 2000);
+</script>
+
+</body>
+</html>
